@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hsearch"
+version = "0.1.0"
+description = "Automated initial reconnaissance for Hack The Box labs"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["rich>=13.0"]
+keywords = ["htb", "hackthebox", "recon", "enumeration", "pentest", "ctf"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Topic :: Security",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+hsearch = "hsearch.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hsearch*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
